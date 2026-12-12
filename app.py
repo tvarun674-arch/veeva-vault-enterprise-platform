@@ -40,4 +40,4 @@ PAGE="""<!doctype html><meta charset=utf-8><meta name=viewport content="width=de
 if __name__=="__main__":
     tokens={r:os.environ.get(r.upper()+"_TOKEN","") for r in ("author","reviewer","admin")}
     if not all(tokens.values()) or len(set(tokens.values()))!=3: raise SystemExit("Set three distinct role tokens")
-    ThreadingHTTPServer(("127.0.0.1",8000),handler(Vault(os.environ.get("APP_DB","vault.db")),tokens)).serve_forever()
+    ThreadingHTTPServer((os.environ.get("HOST","127.0.0.1"),int(os.environ.get("PORT","8000"))),handler(Vault(os.environ.get("APP_DB","vault.db")),tokens)).serve_forever()
